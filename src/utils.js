@@ -52,11 +52,17 @@ function truncate(text, max) {
   return s.length <= max ? s : s.slice(0, max - 1) + '…';
 }
 
+function mentionUser(user) {
+  if (!user) return '';
+  if (user.id) return '<@' + user.id + '>';
+  return user.mention ?? user.tag ?? '';
+}
+
 function renderTemplate(template, { user, guild }) {
   if (!template) return '';
   return String(template)
-    .replaceAll('{mention}', user?.mention ?? user?.tag ?? '')
-    .replaceAll('{user}', user?.mention ?? user?.tag ?? '')
+    .replaceAll('{mention}', mentionUser(user))
+    .replaceAll('{user}', mentionUser(user))
     .replaceAll('{username}', user?.username ?? '')
     .replaceAll('{server}', guild?.name ?? '')
     .replaceAll('{count}', String(guild?.memberCount ?? ''));

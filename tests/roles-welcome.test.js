@@ -127,6 +127,10 @@ test('renderTemplate handles {mention} with adjacent punctuation and {user}', ()
   const guild = { name: 'Srv', memberCount: 5 };
   assert.equal(renderTemplate('{mention}, Welcome to the server!', { user, guild }), '<@42>, Welcome to the server!');
   assert.equal(renderTemplate('{mention}! ({user}) [{mention}] {count}', { user, guild }), '<@42>! (<@42>) [<@42>] 5');
+  // Real discord.js User objects have no `mention` property; mention must come from the id.
+  const plainUser = { id: '77', username: 'newone', tag: 'newone' };
+  assert.equal(renderTemplate('{mention}, Welcome to the server!', { user: plainUser, guild }), '<@77>, Welcome to the server!');
+  assert.equal(renderTemplate('Bye {user}', { user: null, guild }), 'Bye ');
 });
 
 test('onMemberAdd skips autorole when role is missing or bot cannot assign', async () => {
