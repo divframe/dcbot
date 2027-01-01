@@ -21,6 +21,7 @@ async function main() {
   };
   process.on('SIGINT', shutdown);
   process.on('SIGTERM', shutdown);
+  process.on('unhandledRejection', (err) => console.error('Unhandled rejection:', err));
   await client.login(config.token);
 }
 

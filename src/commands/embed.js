@@ -7,7 +7,7 @@ module.exports = {
   data: new SlashCommandBuilder()
     .setName('embed')
     .setDescription('Post an embed (staff only)')
-    .setDefaultMemberPermissions(PermissionFlagsBits.ManageMessages)
+    .setDefaultMemberPermissions(PermissionFlagsBits.ManageMessages | PermissionFlagsBits.ManageGuild)
     .addStringOption((o) => o.setName('title').setDescription('Embed title').setRequired(true).setMaxLength(256))
     .addStringOption((o) => o.setName('description').setDescription('Embed body').setRequired(true).setMaxLength(4000))
     .addStringOption((o) => o.setName('color').setDescription('Hex color like #5865f2'))
