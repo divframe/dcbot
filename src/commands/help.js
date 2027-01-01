@@ -21,7 +21,13 @@ function buildHelpEmbed(commands) {
 module.exports = {
   category: 'General',
   data: new SlashCommandBuilder().setName('help').setDescription('List the bot commands'),
-  prefix: { name: 'help', aliases: ['h'] },
+  prefix: {
+    name: 'help',
+    aliases: ['h'],
+    async execute(message, args, ctx) {
+      return message.reply({ embeds: [buildHelpEmbed(ctx.commands.list())] });
+    },
+  },
   buildHelpEmbed,
   async execute(interaction, ctx) {
     return interaction.reply({ embeds: [buildHelpEmbed(ctx.commands.list())], flags: 64 });

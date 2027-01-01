@@ -4,6 +4,7 @@ const { handleInteraction } = require('./dispatch');
 const { onMemberAdd } = require('./members');
 const { handleTicketButton } = require('./tickets');
 const { onMemberJoinLog, onMemberLeave, onMessageDelete, onMessageUpdate } = require('./logs');
+const { handleMessage } = require('./prefix');
 
 function createClient() {
   return new Client({
@@ -41,6 +42,7 @@ function attachHandlers(client, ctx) {
     await onMemberJoinLog(member, ctx);
   }));
   client.on(Events.GuildMemberRemove, safe('guildMemberRemove', (member) => onMemberLeave(member, ctx)));
+  client.on(Events.MessageCreate, safe('messageCreate', (message) => handleMessage(message, ctx)));
   client.on(Events.MessageDelete, safe('messageDelete', (message) => onMessageDelete(message, ctx)));
   client.on(Events.MessageUpdate, safe('messageUpdate', (oldMessage, newMessage) => onMessageUpdate(oldMessage, newMessage, ctx)));
   client.on(Events.Error, (err) => console.error('Client error:', err));

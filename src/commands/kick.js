@@ -1,6 +1,7 @@
 const { SlashCommandBuilder, PermissionFlagsBits } = require('discord.js');
 const { kickMember } = require('../moderation');
 const { okEmbed, errorEmbed } = require('../utils');
+const { resolveMember } = require('../args');
 
 module.exports = {
   category: 'Moderation',
@@ -15,5 +16,15 @@ module.exports = {
     const reason = interaction.options.getString('reason') || undefined;
     const result = await kickMember({ guild: interaction.guild, moderator: interaction.member, target, reason });
     return interaction.reply({ embeds: [result.ok ? okEmbed(result.message) : errorEmbed(result.reason)], flags: 64 });
+  },
+  prefix: {
+    name: 'kick',
+    usage: 'kick @user [reason]',
+    async execute(message, args) {
+      const target = await resolveMember(message, args[0]);
+      const reason = args.slice(1).join(' ') || undefined;
+      const result = await kickMember({ guild: message.guild, moderator: message.member, target, reason });
+      return message.reply({ embeds: [result.ok ? okEmbed(result.message) : errorEmbed(result.reason)] });
+    },
   },
 };

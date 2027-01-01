@@ -26,6 +26,20 @@ function withDefaults(data) {
   return merged;
 }
 
+function mapTicketRow(row) {
+  if (!row) return null;
+  return {
+    id: row.id,
+    guildId: row.guild_id,
+    channelId: row.channel_id,
+    userId: row.user_id,
+    number: row.number,
+    status: row.status,
+    createdAt: row.created_at,
+    closedAt: row.closed_at,
+  };
+}
+
 function sqliteDriver(filePath) {
   const Database = require('better-sqlite3');
   fs.mkdirSync(path.dirname(filePath), { recursive: true });
@@ -56,13 +70,13 @@ function sqliteDriver(filePath) {
       return { ...ticket, id: Number(info.lastInsertRowid), status: 'open' };
     },
     getOpenTicketByUser(guildId, userId) {
-      return q.openByUser.get(guildId, userId) || null;
+      return mapTicketRow(q.openByUser.get(guildId, userId));
     },
     getTicketByChannel(channelId) {
-      return q.byChannel.get(channelId) || null;
+      return mapTicketRow(q.byChannel.get(channelId));
     },
     getTicketById(id) {
-      return q.byId.get(id) || null;
+      return mapTicketRow(q.byId.get(id));
     },
     closeTicket(id) {
       return q.closeTicket.run(Date.now(), id).changes > 0;
