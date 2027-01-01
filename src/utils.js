@@ -55,6 +55,7 @@ function truncate(text, max) {
 function renderTemplate(template, { user, guild }) {
   if (!template) return '';
   return String(template)
+    .replaceAll('{mention}', user?.mention ?? user?.tag ?? '')
     .replaceAll('{user}', user?.mention ?? user?.tag ?? '')
     .replaceAll('{username}', user?.username ?? '')
     .replaceAll('{server}', guild?.name ?? '')

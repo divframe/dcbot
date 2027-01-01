@@ -37,7 +37,7 @@ async function sendWelcome(member, settings) {
   }
   const text = renderTemplate(settings.welcomeMessage || DEFAULT_WELCOME_MESSAGE, { user: member.user, guild });
   try {
-    await channel.send({ content: text, allowedMentions: { parse: [] } });
+    await channel.send({ content: text, allowedMentions: { users: [member.user.id], parse: [] } });
   } catch (err) {
     console.warn('Welcome message failed:', err.message);
   }

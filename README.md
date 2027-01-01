@@ -19,7 +19,7 @@ Features:
 | --- | --- | --- |
 | `/help` | everyone | Lists all commands. Prefix: `!help` / `!h` |
 | `/set-autorole role` | Manage Roles | Role given to new members. Bot's role must be above it |
-| `/set-welcome channel [message]` | Manage Server | Placeholders: `{user}` `{username}` `{server}` `{count}` |
+| `/set-welcome channel [message]` | Manage Server | Placeholders: `{mention}` (pings the new member, e.g. `{mention}, Welcome to the server!`) `{user}` `{username}` `{server}` `{count}` |
 | `/kick user [reason]` | Kick Members | Prefix: `!kick @user [reason]` |
 | `/ban user [reason] [days]` | Ban Members | `days` 0–7 deletes recent messages. Prefix: `!ban @user [reason]` |
 | `/mute user duration [reason]` | Timeout Members | `10s`, `10m`, `2h`, `7d` (max 28d). Prefix: `!mute @user 10m [reason]` |
@@ -35,6 +35,8 @@ Features:
 | `/embed title description [color] [channel]` | Staff (Manage Messages or Manage Server) | Posts an embed; color is hex like `#5865f2` |
 
 All replies are ephemeral (only visible to the person who ran the command).
+
+**Who can use the bot:** every command is hidden from regular members and restricted to staff — members with Manage Server, Manage Roles, Kick Members, Ban Members, Moderate Members or Manage Messages (plus Administrators). Discord does not even show the `/` commands to anyone else, and the bot independently re-checks the member's permissions on every command and prefix command before running it. The only member-facing interaction is the **Create Ticket** button on the ticket panel, which any member may use to open a ticket.
 
 ## Discord setup
 

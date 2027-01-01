@@ -107,6 +107,28 @@ test('onMemberAdd assigns autorole and sends welcome', async () => {
   cleanup();
 });
 
+test('{mention} is replaced with a real ping anywhere in the welcome message', async () => {
+  const { store, guild, cleanup } = setup();
+  const channel = makeTextChannel({ id: 'c9', guild });
+  guild.channels.cache.set('c9', channel);
+  store.updateGuild('g1', { welcomeChannel: 'c9', welcomeMessage: 'Hello {mention}, welcome to {server}! {mention} please read the rules, {username}.' });
+  const member = makeMember({ id: 'u7', username: 'newbie', guild });
+  await onMemberAdd(member, { store });
+  assert.equal(channel.sent.length, 1);
+  const payload = channel.sent[0];
+  assert.equal(payload.content, 'Hello <@u7>, welcome to Test Server! <@u7> please read the rules, newbie.');
+  assert.deepEqual(payload.allowedMentions, { users: ['u7'], parse: [] });
+  cleanup();
+});
+
+test('renderTemplate handles {mention} with adjacent punctuation and {user}', () => {
+  const { renderTemplate } = require('../src/utils');
+  const user = { id: '42', mention: '<@42>', username: 'bob' };
+  const guild = { name: 'Srv', memberCount: 5 };
+  assert.equal(renderTemplate('{mention}, Welcome to the server!', { user, guild }), '<@42>, Welcome to the server!');
+  assert.equal(renderTemplate('{mention}! ({user}) [{mention}] {count}', { user, guild }), '<@42>! (<@42>) [<@42>] 5');
+});
+
 test('onMemberAdd skips autorole when role is missing or bot cannot assign', async () => {
   const { store, guild, cleanup } = setup();
   store.updateGuild('g1', { autorole: 'gone' });

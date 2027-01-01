@@ -61,4 +61,23 @@ function isStaff(member) {
   return memberHas(member, PermissionFlagsBits.ManageGuild) || memberHas(member, PermissionFlagsBits.ManageMessages);
 }
 
-module.exports = { validateModeration, memberHas, permissionName, isStaff, PERMISSION_NAMES };
+// Permissions that make a member "staff" for using the bot's commands at all.
+const STAFF_PERMISSIONS = [
+  PermissionFlagsBits.ManageGuild,
+  PermissionFlagsBits.ManageRoles,
+  PermissionFlagsBits.KickMembers,
+  PermissionFlagsBits.BanMembers,
+  PermissionFlagsBits.ModerateMembers,
+  PermissionFlagsBits.ManageMessages,
+];
+
+function isModerator(member) {
+  if (!member) return false;
+  return STAFF_PERMISSIONS.some((perm) => memberHas(member, perm));
+}
+
+function staffPermissionsBitfield() {
+  return STAFF_PERMISSIONS.reduce((acc, perm) => acc | perm, 0n);
+}
+
+module.exports = { validateModeration, memberHas, permissionName, isStaff, isModerator, staffPermissionsBitfield, STAFF_PERMISSIONS, PERMISSION_NAMES };

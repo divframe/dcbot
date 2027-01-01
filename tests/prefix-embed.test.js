@@ -67,6 +67,16 @@ test('prefix help works with default and custom prefix', async () => {
   s.cleanup();
 });
 
+test('prefix help is denied to regular members', async () => {
+  const s = scene();
+  const plain = makeMember({ id: 'u1', roles: [makeRole('members', 1)], guild: s.guild });
+  const msg = makeMessage({ content: '!help', member: plain, guild: s.guild, channel: s.channel });
+  await handleMessage(msg, s.ctx);
+  assert.equal(msg.replies.length, 1);
+  assert.match(msg.replies[0].embeds[0].description, /Only moderators/);
+  s.cleanup();
+});
+
 test('prefix moderation commands reuse permission and hierarchy checks', async () => {
   const s = scene();
   const msg = makeMessage({ content: '!kick <@900001> spam', member: s.mod, guild: s.guild, channel: s.channel });

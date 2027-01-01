@@ -1,5 +1,6 @@
 const { SlashCommandBuilder } = require('discord.js');
-const { COLORS } = require('../utils');
+const { COLORS, errorEmbed } = require('../utils');
+const { isModerator, staffPermissionsBitfield } = require('../permissions');
 
 function buildHelpEmbed(commands) {
   const groups = new Map();
@@ -20,11 +21,17 @@ function buildHelpEmbed(commands) {
 
 module.exports = {
   category: 'General',
-  data: new SlashCommandBuilder().setName('help').setDescription('List the bot commands'),
+  data: new SlashCommandBuilder()
+    .setName('help')
+    .setDescription('List the bot commands')
+    .setDefaultMemberPermissions(staffPermissionsBitfield()),
   prefix: {
     name: 'help',
     aliases: ['h'],
     async execute(message, args, ctx) {
+      if (!isModerator(message.member)) {
+        return message.reply({ embeds: [errorEmbed('Only moderators can use bot commands.')] });
+      }
       return message.reply({ embeds: [buildHelpEmbed(ctx.commands.list())] });
     },
   },

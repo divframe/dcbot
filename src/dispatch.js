@@ -1,5 +1,6 @@
 const { MessageFlags } = require('discord.js');
 const { errorEmbed } = require('./utils');
+const { isModerator } = require('./permissions');
 
 async function safeReply(interaction, payload) {
   try {
@@ -15,6 +16,9 @@ async function handleInteraction(interaction, ctx) {
   if (interaction.isChatInputCommand && interaction.isChatInputCommand()) {
     const command = ctx.commands.get(interaction.commandName);
     if (!command) return;
+    if (!isModerator(interaction.member)) {
+      return safeReply(interaction, { embeds: [errorEmbed('Only moderators can use bot commands.')], flags: MessageFlags.Ephemeral });
+    }
     try {
       await command.execute(interaction, ctx);
     } catch (err) {

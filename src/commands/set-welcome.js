@@ -10,7 +10,7 @@ module.exports = {
     .addChannelOption((o) =>
       o.setName('channel').setDescription('Channel for welcome messages').addChannelTypes(ChannelType.GuildText, ChannelType.GuildAnnouncement).setRequired(true))
     .addStringOption((o) =>
-      o.setName('message').setDescription('Welcome text. Placeholders: {user} {username} {server} {count}').setMaxLength(500)),
+      o.setName('message').setDescription('Welcome text. Placeholders: {mention} {user} {username} {server} {count}').setMaxLength(500)),
   async execute(interaction, ctx) {
     if (!interaction.member.permissions.has(PermissionFlagsBits.ManageGuild)) {
       return interaction.reply({ embeds: [errorEmbed('You need the **Manage Server** permission.')], flags: 64 });
