@@ -1,0 +1,29 @@
+const { SlashCommandBuilder } = require('discord.js');
+const { COLORS } = require('../utils');
+
+function buildHelpEmbed(commands) {
+  const groups = new Map();
+  for (const command of commands) {
+    const category = command.category || 'General';
+    if (!groups.has(category)) groups.set(category, []);
+    groups.get(category).push(command);
+  }
+  const fields = [];
+  for (const [category, list] of groups) {
+    fields.push({
+      name: category,
+      value: list.map((c) => '**/' + c.data.name + '** — ' + c.data.description + (c.prefix ? ' (also: ' + c.prefix.name + ')' : '')).join('\n'),
+    });
+  }
+  return { color: COLORS.info, title: 'Commands', fields };
+}
+
+module.exports = {
+  category: 'General',
+  data: new SlashCommandBuilder().setName('help').setDescription('List the bot commands'),
+  prefix: { name: 'help', aliases: ['h'] },
+  buildHelpEmbed,
+  async execute(interaction, ctx) {
+    return interaction.reply({ embeds: [buildHelpEmbed(ctx.commands.list())], flags: 64 });
+  },
+};
