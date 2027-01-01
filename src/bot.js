@@ -3,6 +3,7 @@ const { createRegistry } = require('./commands');
 const { handleInteraction } = require('./dispatch');
 const { onMemberAdd } = require('./members');
 const { handleTicketButton } = require('./tickets');
+const { onMemberJoinLog, onMemberLeave, onMessageDelete, onMessageUpdate } = require('./logs');
 
 function createClient() {
   return new Client({
@@ -27,8 +28,21 @@ function createClient() {
 }
 
 function attachHandlers(client, ctx) {
+  const safe = (name, fn) => async (...args) => {
+    try {
+      await fn(...args);
+    } catch (err) {
+      console.error('Handler ' + name + ' failed:', err);
+    }
+  };
   client.on(Events.InteractionCreate, (interaction) => handleInteraction(interaction, ctx));
-  client.on(Events.GuildMemberAdd, (member) => onMemberAdd(member, ctx));
+  client.on(Events.GuildMemberAdd, safe('guildMemberAdd', async (member) => {
+    await onMemberAdd(member, ctx);
+    await onMemberJoinLog(member, ctx);
+  }));
+  client.on(Events.GuildMemberRemove, safe('guildMemberRemove', (member) => onMemberLeave(member, ctx)));
+  client.on(Events.MessageDelete, safe('messageDelete', (message) => onMessageDelete(message, ctx)));
+  client.on(Events.MessageUpdate, safe('messageUpdate', (oldMessage, newMessage) => onMessageUpdate(oldMessage, newMessage, ctx)));
   client.on(Events.Error, (err) => console.error('Client error:', err));
   client.on(Events.Warn, (msg) => console.warn('Client warning:', msg));
 }
