@@ -1,6 +1,7 @@
 const { Client, GatewayIntentBits, Partials, Events, Options } = require('discord.js');
 const { createRegistry } = require('./commands');
 const { handleInteraction } = require('./dispatch');
+const { onMemberAdd } = require('./members');
 
 function createClient() {
   return new Client({
@@ -26,6 +27,7 @@ function createClient() {
 
 function attachHandlers(client, ctx) {
   client.on(Events.InteractionCreate, (interaction) => handleInteraction(interaction, ctx));
+  client.on(Events.GuildMemberAdd, (member) => onMemberAdd(member, ctx));
   client.on(Events.Error, (err) => console.error('Client error:', err));
   client.on(Events.Warn, (msg) => console.warn('Client warning:', msg));
 }

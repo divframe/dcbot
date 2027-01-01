@@ -15,7 +15,7 @@ function makeMember({ id = '1', username = 'member', roles = [], perms = [], bot
   const highest = sorted[0] || makeRole('0', 0, '@everyone');
   const member = {
     id,
-    user: { id, username, bot, tag: username + '#0001', toString: () => '<@' + id + '>' },
+    user: { id, username, bot, tag: username + '#0001', mention: '<@' + id + '>', toString: () => '<@' + id + '>' },
     guild,
     roles: { highest, cache: new Map(roles.map((r) => [r.id, r])) },
     permissions: permBag(perms),
