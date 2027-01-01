@@ -2,6 +2,7 @@ const { Client, GatewayIntentBits, Partials, Events, Options } = require('discor
 const { createRegistry } = require('./commands');
 const { handleInteraction } = require('./dispatch');
 const { onMemberAdd } = require('./members');
+const { handleTicketButton } = require('./tickets');
 
 function createClient() {
   return new Client({
@@ -33,7 +34,12 @@ function attachHandlers(client, ctx) {
 }
 
 function createContext(store, client) {
-  return { store, client, commands: createRegistry() };
+  return {
+    store,
+    client,
+    commands: createRegistry(),
+    onButton: (interaction, c) => handleTicketButton(interaction, c),
+  };
 }
 
 module.exports = { createClient, attachHandlers, createContext };

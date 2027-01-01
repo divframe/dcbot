@@ -68,8 +68,8 @@ function makeOptions(values = {}) {
     getString: pick,
     getInteger: pick,
     getBoolean: pick,
-    getSubcommand: (name) => (name ? values.__subcommand : undefined),
-    getSubcommandGroup: (name) => (name ? values.__group : undefined),
+    getSubcommand: () => values.__subcommand,
+    getSubcommandGroup: () => values.__group,
     data: [],
   };
 }
